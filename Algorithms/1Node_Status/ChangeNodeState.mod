@@ -1,4 +1,20 @@
-
+{++++++++++++++++++++++++++++++++++++++RAPTOR++++++++++++++++++++++++++++++++++++++}
+{+                                                                                +}
+{+  SimulationEngine Integration: StateManager.mod                                +}
+{+                                                                                +}
+{+  This method's core algorithms have been extracted and organized into          +}
+{+  SimulationEngine/StateManager.mod for modular reuse. The extracted            +}
+{+  procedures include:                                                           +}
+{+    - ComputeNodeStateChanges: State transition matrix calculations             +}
+{+    - UpdateNodeGraphics: Visual representation updates                         +}
+{+    - UpdateNodeStatistics: Time-in-state tracking for weak link analysis       +}
+{+    - ComputeHierarchyDeltas: Hierarchy status change calculations              +}
+{+    - HandleEndNodeTransition: System-level End node transitions                +}
+{+                                                                                +}
+{+  This file retains the original implementation for backward compatibility.     +}
+{+  New code should consider using the modular procedures from StateManager.mod.  +}
+{+                                                                                +}
+{++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++}
 
   ASK METHOD ChangeNodeState (IN newcolor               : NodeStatusType;
                               IN newActiveStatus        : ActiveStatusType);

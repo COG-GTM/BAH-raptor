@@ -1,4 +1,24 @@
-
+{++++++++++++++++++++++++++++++++++++++RAPTOR++++++++++++++++++++++++++++++++++++++}
+{+                                                                                +}
+{+  SimulationEngine Integration: DependencyPropagator.mod                        +}
+{+                                                                                +}
+{+  This method's core algorithms have been extracted and organized into          +}
+{+  SimulationEngine/DependencyPropagator.mod for modular reuse. The extracted    +}
+{+  procedures include:                                                           +}
+{+    - DetermineDependencyAction: Probabilistic action selection                 +}
+{+    - ExecuteGoIdleAction: GoIdle dependency action                             +}
+{+    - ExecuteGoToPMAction: GoToPM dependency action                             +}
+{+    - ExecuteInducedFailureAction: InducedFailure dependency action             +}
+{+    - HandleFEVModeDependency: FEV mode special handling                        +}
+{+    - PropagateBlockDependenciesDown/AllUp/Standby: Block propagation           +}
+{+    - PropagateNodeDependenciesDown/AllUp/Standby: Node propagation             +}
+{+    - ProcessBackFlowDependencies: Main entry point                             +}
+{+                                                                                +}
+{+  This file retains the original implementation for backward compatibility.     +}
+{+  New code should consider using the modular procedures from                    +}
+{+  DependencyPropagator.mod.                                                     +}
+{+                                                                                +}
+{++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++}
 
    ASK METHOD BackFlowDependencies(IN changeType : NodeStatusType);
        VAR 

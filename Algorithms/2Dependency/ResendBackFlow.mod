@@ -1,4 +1,20 @@
-
+{++++++++++++++++++++++++++++++++++++++RAPTOR++++++++++++++++++++++++++++++++++++++}
+{+                                                                                +}
+{+  SimulationEngine Integration: DependencyPropagator.mod                        +}
+{+                                                                                +}
+{+  This procedure's core algorithms have been extracted and organized into       +}
+{+  SimulationEngine/DependencyPropagator.mod for modular reuse. The extracted    +}
+{+  procedures include:                                                           +}
+{+    - ResendBlockBackFlow: Block dependency re-evaluation                       +}
+{+    - ResendEventBackFlow: Event dependency re-evaluation                       +}
+{+    - ResendNodeBackFlow: Node dependency re-evaluation                         +}
+{+    - ExecuteResendBackFlow: Main entry point for batch re-evaluation           +}
+{+                                                                                +}
+{+  This file retains the original implementation for backward compatibility.     +}
+{+  New code should consider using the modular procedures from                    +}
+{+  DependencyPropagator.mod.                                                     +}
+{+                                                                                +}
+{++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++}
 
 PROCEDURE ResendBackFlow;  
 VAR

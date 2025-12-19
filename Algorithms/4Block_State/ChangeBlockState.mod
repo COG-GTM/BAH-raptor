@@ -1,4 +1,22 @@
-
+{++++++++++++++++++++++++++++++++++++++RAPTOR++++++++++++++++++++++++++++++++++++++}
+{+                                                                                +}
+{+  SimulationEngine Integration: StateManager.mod                                +}
+{+                                                                                +}
+{+  This method's core algorithms have been extracted and organized into          +}
+{+  SimulationEngine/StateManager.mod for modular reuse. The extracted            +}
+{+  procedures include:                                                           +}
+{+    - ComputeBlockStateChanges: State transition matrix calculations            +}
+{+    - UpdateBlockGraphics: Visual representation updates                        +}
+{+    - UpdateBlockCostAnalysis: Cost tracking for block states                   +}
+{+    - UpdateBlockWeakAnalysis: Time-in-state tracking for weak link analysis    +}
+{+    - WriteBlockEventLog: Event logging for block state changes                 +}
+{+    - UpdateBlockFailureCount: Global failure count management                  +}
+{+    - HandleBlockColdDependency: Cold standby dependency handling               +}
+{+                                                                                +}
+{+  This file retains the original implementation for backward compatibility.     +}
+{+  New code should consider using the modular procedures from StateManager.mod.  +}
+{+                                                                                +}
+{++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++}
 
    ASK METHOD ChangeBlockState (IN newOpStatus          : BlockStatusType;
                                 IN newActiveStatus      : ActiveStatusType;

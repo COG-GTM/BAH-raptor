@@ -1,4 +1,29 @@
-
+{++++++++++++++++++++++++++++++++++++++RAPTOR++++++++++++++++++++++++++++++++++++++}
+{+                                                                                +}
+{+  SimulationEngine Integration: PathCalculator.mod                              +}
+{+                                                                                +}
+{+  This procedure's core algorithms have been extracted and organized into       +}
+{+  SimulationEngine/PathCalculator.mod for modular reuse. The extracted          +}
+{+  procedures include:                                                           +}
+{+    - CalculateNRBDForNode: NRBD calculation for single node                    +}
+{+    - CalculateAllNRBD: Phase 1 - NRBD calculation (40-60%)                     +}
+{+    - ExecuteTestFail: TestFail algorithm with loop detection                   +}
+{+    - CalculateEFPAForNode: EFPA calculation for single node                    +}
+{+    - CalculateAllEFPA: Phase 2 - TestFail simulation (60-80%)                  +}
+{+    - AdjustBlockHierarchyEFPA: Phase 3a - Block IN/OUT adjustment              +}
+{+    - AdjustEventHierarchyEFPA: Phase 3b - Event IN/OUT adjustment              +}
+{+    - FindCapacityPaths: Capacity path finding algorithm                        +}
+{+    - CalculateCapacityForNode: Capacity calculation for single node            +}
+{+    - CalculateAllCapacity: Phase 4 - Capacity analysis (90-96%)                +}
+{+    - SetFlowValues: Flow value initialization                                  +}
+{+    - SetupDependencyLinks: Phase 5 - Dependency link setup (96-98%)            +}
+{+    - SortAllCollections: Phase 6 - Collection sorting (98-100%)                +}
+{+    - InitializePathCalculations: Main entry point                              +}
+{+                                                                                +}
+{+  This file retains the original implementation for backward compatibility.     +}
+{+  New code should consider using the modular procedures from PathCalculator.mod.+}
+{+                                                                                +}
+{++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++}
 
 PROCEDURE RunEFPA(INOUT LoopID : INTEGER);
   VAR    
@@ -478,6 +503,6 @@ BEGIN
   ASK PropagatedGroup TO ObjTerminate;  
   ASK window TO ShowStatus(0,""); 
   ASK window TO ShowStatus(1,"");  
-END PROCEDURE;     {RunEFPA} 
+END PROCEDURE;     {RunEFPA}  
 
 

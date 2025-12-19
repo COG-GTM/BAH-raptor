@@ -1,4 +1,22 @@
-
+{++++++++++++++++++++++++++++++++++++++RAPTOR++++++++++++++++++++++++++++++++++++++}
+{+                                                                                +}
+{+  SimulationEngine Integration: Reconfigurer.mod                                +}
+{+                                                                                +}
+{+  This method's core algorithms have been extracted and organized into          +}
+{+  SimulationEngine/Reconfigurer.mod for modular reuse. The extracted            +}
+{+  procedures include:                                                           +}
+{+    - UpdatePathCounters: Path counter array updates                            +}
+{+    - DetermineLinkStatus: Link status determination from counters              +}
+{+    - HandleLinkStatusChange: Link status change side effects                   +}
+{+    - AggregateLinkStatuses: All incoming link status aggregation               +}
+{+    - DetermineNodeStatus: K-out-of-N node status determination                 +}
+{+    - AddToColdChangeGroup: Cold standby deferral handling                      +}
+{+    - ExecuteReconfigureNode: Main entry point                                  +}
+{+                                                                                +}
+{+  This file retains the original implementation for backward compatibility.     +}
+{+  New code should consider using the modular procedures from Reconfigurer.mod.  +}
+{+                                                                                +}
+{++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++}
 
    ASK METHOD ReconfigureNode(IN RunChange,FailChange,IdleChange,
                                  StandbyChange,pmChange,inPath    : INTEGER);  
